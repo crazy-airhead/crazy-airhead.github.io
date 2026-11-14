@@ -4,3 +4,5 @@ Thumbs.db
 node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+.gmark/gmark.local.toml
+CLAUDE.local.md
