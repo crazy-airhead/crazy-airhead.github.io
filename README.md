@@ -41,7 +41,7 @@ pnpm new <标题> -c misc -t go,笔记  # 指定分类与标签
 
 ## 发布
 
-推送到 `main` 分支后，GitHub Actions（`.github/workflows/deploy.yml`）自动构建并把产物推到 `gh-pages` 分支，GitHub Pages 从该分支发布，自定义域名 l4qiang.goldsyear.com。
+推送到 `main` 分支后，GitHub Actions（`.github/workflows/deploy.yml`）自动构建并把产物推到 `gh-pages` 分支，GitHub Pages 从该分支发布，自定义域名 l4qiang.goldenyear.top。
 
 ## 历史
 
