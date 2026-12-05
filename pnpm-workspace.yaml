@@ -1,2 +1,7 @@
 allowBuilds:
   esbuild: true
+overrides:
+  axios: ^1.22.0
+  dompurify: ^3.5.1
+  katex: ^0.19.1
+  node-fetch: ^2.7.0
