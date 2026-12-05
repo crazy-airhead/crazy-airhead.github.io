@@ -135,8 +135,12 @@ def main():
         out({'stage': 'draft/add', 'errcode': r.get('errcode'), 'errmsg': r.get('errmsg'),
              'hint': HINTS.get(r.get('errcode'), '')}, ok=False)
 
+    collections = [str(c) for c in (meta.get('collections') or [])]
+    note = ('草稿已创建，请到公众号后台「草稿箱」预览，加入合集：' + '、'.join(collections) + '，'
+            if collections else '草稿已创建，请到公众号后台「草稿箱」预览，')
+    note += '勾选「原创」「赞赏」（API 不支持，需后台操作）后再群发'
     result = {'stage': 'draft', 'media_id': r['media_id'], 'images': uploaded,
-              'note': '草稿已创建，请到公众号后台「草稿箱」预览确认后再群发'}
+              'collections': collections, 'note': note}
 
     # 5. 提审发布（可选）
     if publish:

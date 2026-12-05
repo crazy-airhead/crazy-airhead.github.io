@@ -37,6 +37,7 @@ PORT="$(cfg .server.port)"
 REMOTE_DIR="$(cfg .server.remoteDir)"
 APPID="$(cfg .wechat.appid)"
 APPSECRET="$(cfg .wechat.appsecret)"
+AUTHOR="$(cfg .wechat.author)"
 [ -n "$HOST" ] && [ -n "$SSH_USER" ] && [ -n "$REMOTE_DIR" ] && [ -n "$APPID" ] \
   || { echo "✗ config.json 缺少 server.host/user/remoteDir 或 wechat.appid"; exit 1; }
 PORT="${PORT:-22}"
@@ -59,4 +60,4 @@ echo "→ 服务器执行发布脚本（新建草稿${FLAGS:+ + 提审发布}）
 SECRET_ENV=()
 [ -n "$APPSECRET" ] && SECRET_ENV=("WX_APPSECRET=$APPSECRET")
 ssh "${SSH_OPTS[@]}" "$SSH_USER@$HOST" \
-  "cd '$REMOTE_DIR' && WX_APPID='$APPID' ${SECRET_ENV[@]+"${SECRET_ENV[@]}"} python3 remote_publish.py payload ${FLAGS[*]+"${FLAGS[*]}"}"
+  "cd '$REMOTE_DIR' && WX_APPID='$APPID' WX_AUTHOR='$AUTHOR' ${SECRET_ENV[@]+"${SECRET_ENV[@]}"} python3 remote_publish.py payload ${FLAGS[*]+"${FLAGS[*]}"}"

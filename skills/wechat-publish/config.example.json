@@ -9,7 +9,8 @@
   "wechat": {
     "appid": "wx0000000000000000",
     "appsecret": "",
-    "author": "airhead",
+    "author": "CrazyAirhead",
+    "collections": ["AI"],
     "siteBaseUrl": "https://example.com"
   }
 }
